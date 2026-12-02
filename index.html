@@ -53,7 +53,7 @@
       <h2>How school works in Lithuania</h2>
     </div>
     <div class="chapter-body">
-      <div class="video" data-youtube="" data-title="How school works in Lithuania"></div>
+      <div class="video" data-video="videos/school.mp4" data-poster="videos/school.jpg" data-youtube="" data-title="How school works in Lithuania"></div>
       <div class="text">
         <h3>Summary</h3>
         <ul class="summary">
@@ -79,7 +79,7 @@
       <h2>Challenges at school, and how to beat them</h2>
     </div>
     <div class="chapter-body">
-      <div class="video" data-youtube="" data-title="Challenges at school, and how to beat them"></div>
+      <div class="video" data-video="videos/challenges.mp4" data-poster="videos/challenges.jpg" data-youtube="" data-title="Challenges at school, and how to beat them"></div>
       <div class="text">
         <h3>Three situations</h3>
         <dl class="cases">
@@ -111,7 +111,7 @@
       <h2>Life outside school</h2>
     </div>
     <div class="chapter-body">
-      <div class="video" data-youtube="" data-title="Life outside school"></div>
+      <div class="video" data-video="videos/life.mp4" data-poster="videos/life.jpg" data-youtube="" data-title="Life outside school"></div>
       <div class="text">
         <h3>Five tips</h3>
         <ol class="tips">
@@ -196,10 +196,20 @@
 </main>
 
 <script>
-  // Vaizdo įrašai: įrašius YouTube ID į data-youtube, rodomas grotuvas, kitaip rodoma „netrukus“.
+  // Vaizdo įrašai: data-video (failas svetainėje) arba data-youtube (YouTube ID); jei nėra nė vieno, rodoma „netrukus“.
   document.querySelectorAll('.video').forEach(function (box) {
     var id = box.dataset.youtube;
-    if (id) {
+    if (box.dataset.video) {
+      // Įrašas laikomas pačioje svetainėje (videos/). Įkeliamas tik paspaudus „Play“.
+      var v = document.createElement('video');
+      v.src = box.dataset.video;
+      v.poster = box.dataset.poster || '';
+      v.controls = true;
+      v.preload = 'none';
+      v.playsInline = true;
+      v.setAttribute('aria-label', box.dataset.title);
+      box.appendChild(v);
+    } else if (id) {
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
       f.title = box.dataset.title;
